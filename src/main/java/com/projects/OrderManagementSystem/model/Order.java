@@ -36,7 +36,7 @@ public class Order {
     @OneToMany(mappedBy = "order",cascade=CascadeType.ALL)
     List<OrderItem> orderItems;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customerId")
     Customer customer;
 

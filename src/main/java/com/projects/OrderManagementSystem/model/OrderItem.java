@@ -28,11 +28,11 @@ public class OrderItem {
     @Column(nullable = false)
     LocalDateTime updatedAt;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "orderId",nullable = false)
     Order order;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "productId",nullable = false)
     Product product;
 
